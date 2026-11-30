@@ -6,31 +6,32 @@
   <title>NBA Playoff Probabilities</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --row: #182131;
-      --row-hover: #1f2a3e;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.14);
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-hover: #141414;
+      --text: #ffffff;
+      --muted: #a3a3a3;
+      --border: #262626;
       --high: #22c55e;
       --mid: #eab308;
       --low: #ef4444;
-      --accent: #38bdf8;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       padding: 32px 20px 56px;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #152033 0%, var(--bg) 55%);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
+      line-height: 1.4;
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1160px;
       margin: 0 auto;
     }
 
@@ -41,28 +42,29 @@
       align-items: flex-end;
       gap: 16px;
       margin-bottom: 28px;
-      padding-bottom: 18px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
 
     h1 {
-      margin: 0 0 6px;
-      font-size: 1.9rem;
-      letter-spacing: -0.02em;
+      margin: 0 0 4px;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
     }
 
     .subtitle {
       margin: 0;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .meta-pill {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
@@ -72,46 +74,45 @@
       gap: 24px;
     }
 
-    @media (max-width: 920px) {
-      .grid { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .conf-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      border-radius: 8px;
+      padding: 18px;
     }
 
     .conf-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
     .conf-header h2 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       font-weight: 700;
     }
 
     .conf-tag {
       font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--muted);
     }
 
     .team-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .team-row {
@@ -119,28 +120,27 @@
       grid-template-columns: 28px minmax(0, 1.5fr) 64px minmax(110px, 1.1fr);
       align-items: center;
       gap: 12px;
-      background: var(--row);
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 10px 12px;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 12px;
     }
 
     .team-row:hover {
-      background: var(--row-hover);
-      border-color: var(--border);
+      background: var(--surface-hover);
     }
 
     .rank {
       font-weight: 700;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       text-align: center;
+      font-variant-numeric: tabular-nums;
     }
 
     .team-name {
       font-weight: 600;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -151,7 +151,6 @@
       font-size: 0.88rem;
       color: var(--muted);
       text-align: right;
-      font-weight: 600;
     }
 
     .prob-cell {
@@ -163,33 +162,32 @@
 
     .bar-track {
       flex: 1;
-      height: 8px;
-      background: rgba(148, 163, 184, 0.16);
-      border-radius: 999px;
+      height: 6px;
+      background: #1f1f1f;
+      border-radius: 3px;
       overflow: hidden;
-      min-width: 56px;
+      min-width: 54px;
     }
 
     .bar-fill {
       height: 100%;
-      border-radius: 999px;
-      transition: width 0.35s ease;
     }
 
     .prob-value {
       font-variant-numeric: tabular-nums;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       min-width: 48px;
       text-align: right;
     }
 
     .error-box {
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: #140505;
+      border: 1px solid #7f1d1d;
       color: #fecaca;
-      padding: 16px;
-      border-radius: 12px;
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-bottom: 18px;
     }
   </style>
 </head>
