@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NBA Playoff Probabilities</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --row: #182131;
+      --row-hover: #1f2a3e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.14);
+      --high: #22c55e;
+      --mid: #eab308;
+      --low: #ef4444;
+      --accent: #38bdf8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px 20px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #152033 0%, var(--bg) 55%);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .meta-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .conf-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .conf-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .conf-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .conf-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .team-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .team-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1.5fr) 64px minmax(110px, 1.1fr);
+      align-items: center;
+      gap: 12px;
+      background: var(--row);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 12px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .team-row:hover {
+      background: var(--row-hover);
+      border-color: var(--border);
+    }
+
+    .rank {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .team-name {
+      font-weight: 600;
+      font-size: 0.96rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .record {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .prob-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 56px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .prob-value {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 0.92rem;
+      min-width: 48px;
+      text-align: right;
+    }
+
+    .error-box {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+      padding: 16px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1 id="page-title">NBA Playoff Probabilities</h1>
+        <p class="subtitle">Ranked by current wins and losses with model-estimated playoff odds</p>
+      </div>
+      <div class="meta-pill" id="updated-pill">Loading updates...</div>
+    </header>
+
+    <div id="status-area"></div>
+
+    <main class="grid">
+      <section class="conf-card">
+        <div class="conf-header">
+          <h2>Eastern Conference</h2>
+          <span class="conf-tag">Standings Order</span>
+        </div>
+        <div id="east-list" class="team-list"></div>
+      </section>
+
+      <section class="conf-card">
+        <div class="conf-header">
+          <h2>Western Conference</h2>
+          <span class="conf-tag">Standings Order</span>
+        </div>
+        <div id="west-list" class="team-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function probColor(pct) {
+      if (pct >= 65) return "var(--high)";
+      if (pct >= 35) return "var(--mid)";
+      return "var(--low)";
+    }
+
+    function renderConference(containerId, teams) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = teams
+        .map((team) => {
+          const pct = Number(team.MAKES_PLAYOFFS_PCT) || 0;
+          const clamped = Math.max(0, Math.min(100, pct));
+          const color = probColor(pct);
+          return `
+            <div class="team-row">
+              <div class="rank">${team.CONF_RANK}</div>
+              <div class="team-name" title="${team.TEAM_FULL_NAME}">${team.TEAM_FULL_NAME}</div>
+              <div class="record">${team.RECORD}</div>
+              <div class="prob-cell">
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: ${clamped}%; background: ${color};"></div>
+                </div>
+                <div class="prob-value" style="color: ${color};">${pct.toFixed(1)}%</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    fetch("./playoff_probabilities.json", { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        if (data.season) {
+          document.getElementById("page-title").textContent = `${data.season} NBA Playoff Probabilities`;
+        }
+        if (data.updated_at_toronto) {
+          document.getElementById("updated-pill").textContent = `Updated: ${data.updated_at_toronto}`;
+        }
+        renderConference("east-list", data.eastern_conference || []);
+        renderConference("west-list", data.western_conference || []);
+      })
+      .catch((err) => {
+        document.getElementById("status-area").innerHTML = `
+          <div class="error-box">
+            Could not load <code>playoff_probabilities.json</code> (${err.message}).
+            Make sure the JSON file is in the same folder as <code>index.html</code> and served over HTTP/HTTPS.
+          </div>
+        `;
+      });
+  </script>
+</body>
+</html>

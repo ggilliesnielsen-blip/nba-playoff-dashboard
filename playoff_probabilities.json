@@ -1,0 +1,278 @@
+{
+  "season": "2026-27",
+  "updated_at_toronto": "2026-11-30 14:48:52 EST",
+  "eastern_conference": [
+    {
+      "CONF_RANK": 1,
+      "TeamID": 1610612755,
+      "TEAM_FULL_NAME": "Philadelphia 76ers",
+      "WINS": 16,
+      "LOSSES": 5,
+      "RECORD": "16-5",
+      "MAKES_PLAYOFFS_PCT": 75.4
+    },
+    {
+      "CONF_RANK": 2,
+      "TeamID": 1610612737,
+      "TEAM_FULL_NAME": "Atlanta Hawks",
+      "WINS": 13,
+      "LOSSES": 6,
+      "RECORD": "13-6",
+      "MAKES_PLAYOFFS_PCT": 73.7
+    },
+    {
+      "CONF_RANK": 3,
+      "TeamID": 1610612765,
+      "TEAM_FULL_NAME": "Detroit Pistons",
+      "WINS": 12,
+      "LOSSES": 7,
+      "RECORD": "12-7",
+      "MAKES_PLAYOFFS_PCT": 70.2
+    },
+    {
+      "CONF_RANK": 4,
+      "TeamID": 1610612748,
+      "TEAM_FULL_NAME": "Miami Heat",
+      "WINS": 12,
+      "LOSSES": 7,
+      "RECORD": "12-7",
+      "MAKES_PLAYOFFS_PCT": 55.4
+    },
+    {
+      "CONF_RANK": 5,
+      "TeamID": 1610612738,
+      "TEAM_FULL_NAME": "Boston Celtics",
+      "WINS": 12,
+      "LOSSES": 8,
+      "RECORD": "12-8",
+      "MAKES_PLAYOFFS_PCT": 69.8
+    },
+    {
+      "CONF_RANK": 6,
+      "TeamID": 1610612752,
+      "TEAM_FULL_NAME": "New York Knicks",
+      "WINS": 12,
+      "LOSSES": 8,
+      "RECORD": "12-8",
+      "MAKES_PLAYOFFS_PCT": 60.0
+    },
+    {
+      "CONF_RANK": 7,
+      "TeamID": 1610612753,
+      "TEAM_FULL_NAME": "Orlando Magic",
+      "WINS": 9,
+      "LOSSES": 10,
+      "RECORD": "9-10",
+      "MAKES_PLAYOFFS_PCT": 36.3
+    },
+    {
+      "CONF_RANK": 8,
+      "TeamID": 1610612739,
+      "TEAM_FULL_NAME": "Cleveland Cavaliers",
+      "WINS": 9,
+      "LOSSES": 11,
+      "RECORD": "9-11",
+      "MAKES_PLAYOFFS_PCT": 30.3
+    },
+    {
+      "CONF_RANK": 9,
+      "TeamID": 1610612761,
+      "TEAM_FULL_NAME": "Toronto Raptors",
+      "WINS": 8,
+      "LOSSES": 11,
+      "RECORD": "8-11",
+      "MAKES_PLAYOFFS_PCT": 31.0
+    },
+    {
+      "CONF_RANK": 10,
+      "TeamID": 1610612741,
+      "TEAM_FULL_NAME": "Chicago Bulls",
+      "WINS": 7,
+      "LOSSES": 12,
+      "RECORD": "7-12",
+      "MAKES_PLAYOFFS_PCT": 19.3
+    },
+    {
+      "CONF_RANK": 11,
+      "TeamID": 1610612764,
+      "TEAM_FULL_NAME": "Washington Wizards",
+      "WINS": 7,
+      "LOSSES": 13,
+      "RECORD": "7-13",
+      "MAKES_PLAYOFFS_PCT": 16.9
+    },
+    {
+      "CONF_RANK": 12,
+      "TeamID": 1610612754,
+      "TEAM_FULL_NAME": "Indiana Pacers",
+      "WINS": 6,
+      "LOSSES": 14,
+      "RECORD": "6-14",
+      "MAKES_PLAYOFFS_PCT": 19.1
+    },
+    {
+      "CONF_RANK": 13,
+      "TeamID": 1610612751,
+      "TEAM_FULL_NAME": "Brooklyn Nets",
+      "WINS": 5,
+      "LOSSES": 14,
+      "RECORD": "5-14",
+      "MAKES_PLAYOFFS_PCT": 10.0
+    },
+    {
+      "CONF_RANK": 14,
+      "TeamID": 1610612766,
+      "TEAM_FULL_NAME": "Charlotte Hornets",
+      "WINS": 4,
+      "LOSSES": 14,
+      "RECORD": "4-14",
+      "MAKES_PLAYOFFS_PCT": 9.2
+    },
+    {
+      "CONF_RANK": 15,
+      "TeamID": 1610612749,
+      "TEAM_FULL_NAME": "Milwaukee Bucks",
+      "WINS": 3,
+      "LOSSES": 18,
+      "RECORD": "3-18",
+      "MAKES_PLAYOFFS_PCT": 4.5
+    }
+  ],
+  "western_conference": [
+    {
+      "CONF_RANK": 1,
+      "TeamID": 1610612759,
+      "TEAM_FULL_NAME": "San Antonio Spurs",
+      "WINS": 17,
+      "LOSSES": 4,
+      "RECORD": "17-4",
+      "MAKES_PLAYOFFS_PCT": 90.2
+    },
+    {
+      "CONF_RANK": 2,
+      "TeamID": 1610612747,
+      "TEAM_FULL_NAME": "Los Angeles Lakers",
+      "WINS": 16,
+      "LOSSES": 4,
+      "RECORD": "16-4",
+      "MAKES_PLAYOFFS_PCT": 84.6
+    },
+    {
+      "CONF_RANK": 3,
+      "TeamID": 1610612745,
+      "TEAM_FULL_NAME": "Houston Rockets",
+      "WINS": 15,
+      "LOSSES": 5,
+      "RECORD": "15-5",
+      "MAKES_PLAYOFFS_PCT": 78.5
+    },
+    {
+      "CONF_RANK": 4,
+      "TeamID": 1610612750,
+      "TEAM_FULL_NAME": "Minnesota Timberwolves",
+      "WINS": 15,
+      "LOSSES": 6,
+      "RECORD": "15-6",
+      "MAKES_PLAYOFFS_PCT": 88.2
+    },
+    {
+      "CONF_RANK": 5,
+      "TeamID": 1610612763,
+      "TEAM_FULL_NAME": "Memphis Grizzlies",
+      "WINS": 15,
+      "LOSSES": 6,
+      "RECORD": "15-6",
+      "MAKES_PLAYOFFS_PCT": 79.5
+    },
+    {
+      "CONF_RANK": 6,
+      "TeamID": 1610612757,
+      "TEAM_FULL_NAME": "Portland Trail Blazers",
+      "WINS": 14,
+      "LOSSES": 6,
+      "RECORD": "14-6",
+      "MAKES_PLAYOFFS_PCT": 78.1
+    },
+    {
+      "CONF_RANK": 7,
+      "TeamID": 1610612742,
+      "TEAM_FULL_NAME": "Dallas Mavericks",
+      "WINS": 12,
+      "LOSSES": 7,
+      "RECORD": "12-7",
+      "MAKES_PLAYOFFS_PCT": 60.5
+    },
+    {
+      "CONF_RANK": 8,
+      "TeamID": 1610612743,
+      "TEAM_FULL_NAME": "Denver Nuggets",
+      "WINS": 11,
+      "LOSSES": 7,
+      "RECORD": "11-7",
+      "MAKES_PLAYOFFS_PCT": 51.2
+    },
+    {
+      "CONF_RANK": 9,
+      "TeamID": 1610612744,
+      "TEAM_FULL_NAME": "Golden State Warriors",
+      "WINS": 11,
+      "LOSSES": 9,
+      "RECORD": "11-9",
+      "MAKES_PLAYOFFS_PCT": 48.6
+    },
+    {
+      "CONF_RANK": 10,
+      "TeamID": 1610612760,
+      "TEAM_FULL_NAME": "Oklahoma City Thunder",
+      "WINS": 10,
+      "LOSSES": 10,
+      "RECORD": "10-10",
+      "MAKES_PLAYOFFS_PCT": 43.4
+    },
+    {
+      "CONF_RANK": 11,
+      "TeamID": 1610612756,
+      "TEAM_FULL_NAME": "Phoenix Suns",
+      "WINS": 9,
+      "LOSSES": 10,
+      "RECORD": "9-10",
+      "MAKES_PLAYOFFS_PCT": 32.0
+    },
+    {
+      "CONF_RANK": 12,
+      "TeamID": 1610612740,
+      "TEAM_FULL_NAME": "New Orleans Pelicans",
+      "WINS": 6,
+      "LOSSES": 15,
+      "RECORD": "6-15",
+      "MAKES_PLAYOFFS_PCT": 11.3
+    },
+    {
+      "CONF_RANK": 13,
+      "TeamID": 1610612746,
+      "TEAM_FULL_NAME": "LA Clippers",
+      "WINS": 4,
+      "LOSSES": 15,
+      "RECORD": "4-15",
+      "MAKES_PLAYOFFS_PCT": 10.6
+    },
+    {
+      "CONF_RANK": 14,
+      "TeamID": 1610612762,
+      "TEAM_FULL_NAME": "Utah Jazz",
+      "WINS": 4,
+      "LOSSES": 17,
+      "RECORD": "4-17",
+      "MAKES_PLAYOFFS_PCT": 9.2
+    },
+    {
+      "CONF_RANK": 15,
+      "TeamID": 1610612758,
+      "TEAM_FULL_NAME": "Sacramento Kings",
+      "WINS": 2,
+      "LOSSES": 17,
+      "RECORD": "2-17",
+      "MAKES_PLAYOFFS_PCT": 4.5
+    }
+  ]
+}

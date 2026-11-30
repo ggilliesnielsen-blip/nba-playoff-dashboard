@@ -1,0 +1,36 @@
+name: Daily NBA Playoff Probabilities
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+      timezone: "America/Toronto"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-probabilities:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: pip install nba-api pandas numpy scikit-learn
+
+      - name: Run model script
+        run: python nba_db.py
+
+      - name: Commit updated playoff_probabilities.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add playoff_probabilities.json
+          git diff --staged --quiet || git commit -m "Daily NBA playoff probabilities update"
+          git push
