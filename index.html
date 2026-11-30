@@ -117,7 +117,7 @@
 
     .team-row {
       display: grid;
-      grid-template-columns: 28px minmax(0, 1.5fr) 64px minmax(110px, 1.1fr);
+      grid-template-columns: 28px minmax(0, 1.6fr) 64px minmax(110px, 1.1fr);
       align-items: center;
       gap: 12px;
       background: var(--bg);
@@ -136,6 +136,20 @@
       font-size: 0.88rem;
       text-align: center;
       font-variant-numeric: tabular-nums;
+    }
+
+    .team-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .team-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      flex-shrink: 0;
     }
 
     .team-name {
@@ -229,6 +243,11 @@
       return "var(--low)";
     }
 
+    function logoUrl(team) {
+      if (!team.TeamID) return "";
+      return `https://cdn.nba.com/logos/nba/${team.TeamID}/global/L/logo.svg`;
+    }
+
     function renderConference(containerId, teams) {
       const el = document.getElementById(containerId);
       el.innerHTML = teams
@@ -236,10 +255,14 @@
           const pct = Number(team.MAKES_PLAYOFFS_PCT) || 0;
           const clamped = Math.max(0, Math.min(100, pct));
           const color = probColor(pct);
+          const src = logoUrl(team);
           return `
             <div class="team-row">
               <div class="rank">${team.CONF_RANK}</div>
-              <div class="team-name" title="${team.TEAM_FULL_NAME}">${team.TEAM_FULL_NAME}</div>
+              <div class="team-cell">
+                ${src ? `<img class="team-logo" src="${src}" alt="${team.TEAM_FULL_NAME} logo" loading="lazy" onerror="this.style.display='none'" />` : ""}
+                <div class="team-name" title="${team.TEAM_FULL_NAME}">${team.TEAM_FULL_NAME}</div>
+              </div>
               <div class="record">${team.RECORD}</div>
               <div class="prob-cell">
                 <div class="bar-track">
