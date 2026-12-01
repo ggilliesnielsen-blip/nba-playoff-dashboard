@@ -14,21 +14,39 @@ PAST_SEASONS = ["2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]
 CANDIDATE_FEATURES = ["WIN_PCT", "OFF_RATING", "DEF_RATING", "NET_RATING", "PACE", "TS_PCT"]
 FULL_SEASON_GAMES = 82.0
 TORONTO_TZ = ZoneInfo("America/Toronto")
-OUTPUT_PATH = Path(__file__).resolve().parent / "playoff_probabilities.json"
+
+BASE_DIR = Path(__file__).resolve().parent
+OUTPUT_PATH = BASE_DIR / "playoff_probabilities.json"
+HIST_CACHE_PATH = BASE_DIR / "historical_seasons.csv"
+
+NBA_HEADERS = {
+    "Host": "stats.nba.com",
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Origin": "https://www.nba.com",
+    "Referer": "https://www.nba.com/",
+    "x-nba-stats-origin": "stats",
+    "x-nba-stats-token": "true",
+}
 
 
-def fetch_with_retry(fetch_fn, label: str, retries: int = 3, delay: float = 1.5) -> pd.DataFrame:
-    """Call an nba_api endpoint factory with simple retries."""
+def fetch_with_retry(fetch_fn, label: str, retries: int = 4, delay: float = 3.0) -> pd.DataFrame:
+    """Call an nba_api endpoint factory with retries and backoff."""
     for attempt in range(1, retries + 1):
         try:
             df = fetch_fn().get_data_frames()[0]
-            time.sleep(0.7)
+            time.sleep(1.0)
             return df
         except Exception as exc:
             if attempt == retries:
                 raise RuntimeError(f"Failed fetching {label} after {retries} attempts") from exc
-            print(f"Retry {attempt}/{retries} for {label}: {exc}", flush=True)
-            time.sleep(delay * attempt)
+            wait_time = delay * attempt
+            print(f"Retry {attempt}/{retries} for {label} ({exc}); waiting {wait_time:.1f}s...", flush=True)
+            time.sleep(wait_time)
     raise RuntimeError(f"Unreachable state for {label}")
 
 
@@ -43,7 +61,8 @@ def fetch_season_data(season: str) -> pd.DataFrame:
             season_type_all_star="Regular Season",
             measure_type_detailed_defense="Advanced",
             per_mode_detailed="PerGame",
-            timeout=45,
+            headers=NBA_HEADERS,
+            timeout=60,
         ),
         label=f"{season} LeagueDashTeamStats",
     )
@@ -53,7 +72,8 @@ def fetch_season_data(season: str) -> pd.DataFrame:
             league_id="00",
             season=season,
             season_type="Regular Season",
-            timeout=45,
+            headers=NBA_HEADERS,
+            timeout=60,
         ),
         label=f"{season} LeagueStandingsV3",
     )
@@ -81,6 +101,18 @@ def fetch_season_data(season: str) -> pd.DataFrame:
     return merged
 
 
+def load_historical_data() -> pd.DataFrame:
+    """Load cached historical season data if available, otherwise fetch and cache it."""
+    if HIST_CACHE_PATH.exists():
+        print(f"Loading cached historical data from {HIST_CACHE_PATH.name}...", flush=True)
+        return pd.read_csv(HIST_CACHE_PATH)
+
+    hist_df = pd.concat([fetch_season_data(s) for s in PAST_SEASONS], ignore_index=True)
+    hist_df.to_csv(HIST_CACHE_PATH, index=False)
+    print(f"Saved historical cache to {HIST_CACHE_PATH.name}", flush=True)
+    return hist_df
+
+
 def compute_gp_weight(games_played: pd.Series) -> pd.Series:
     """Scale sample-size weight between 0 and 1 relative to an 82-game season."""
     return np.clip(games_played / FULL_SEASON_GAMES, 0.0, 1.0)
@@ -96,7 +128,7 @@ def to_adjusted_features(
     """Standardize features against the 5-season baseline and apply games-played damping."""
     z = (df[feature_cols] - means) / stds
     if "DEF_RATING" in z.columns:
-        z["DEF_RATING"] = -z["DEF_RATING"]  # Lower defensive rating is better
+        z["DEF_RATING"] = -z["DEF_RATING"]
     return z.mul(gp_weight, axis=0)
 
 
@@ -114,7 +146,7 @@ def rank_conference(df: pd.DataFrame, conf_name: str) -> pd.DataFrame:
 
 
 def main() -> None:
-    hist_df = pd.concat([fetch_season_data(s) for s in PAST_SEASONS], ignore_index=True)
+    hist_df = load_historical_data()
     curr_df = fetch_season_data(CURRENT_SEASON)
 
     feature_cols = [
