@@ -2,7 +2,7 @@ name: Daily NBA Playoff Probabilities
 
 on:
   schedule:
-    - cron: "0 4 * * *"
+    - cron: "17 4 * * *"
       timezone: "America/Toronto"
   workflow_dispatch:
 
