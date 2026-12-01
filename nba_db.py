@@ -19,21 +19,6 @@ BASE_DIR = Path(__file__).resolve().parent
 OUTPUT_PATH = BASE_DIR / "playoff_probabilities.json"
 HIST_CACHE_PATH = BASE_DIR / "historical_seasons.csv"
 
-NBA_HEADERS = {
-    "Host": "stats.nba.com",
-    "User-Agent": (
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-    ),
-    "Accept": "application/json, text/plain, */*",
-    "Accept-Language": "en-US,en;q=0.9",
-    "Origin": "https://www.nba.com",
-    "Referer": "https://www.nba.com/",
-    "x-nba-stats-origin": "stats",
-    "x-nba-stats-token": "true",
-}
-
-
 def fetch_with_retry(fetch_fn, label: str, retries: int = 4, delay: float = 3.0) -> pd.DataFrame:
     """Call an nba_api endpoint factory with retries and backoff."""
     for attempt in range(1, retries + 1):
@@ -61,7 +46,6 @@ def fetch_season_data(season: str) -> pd.DataFrame:
             season_type_all_star="Regular Season",
             measure_type_detailed_defense="Advanced",
             per_mode_detailed="PerGame",
-            headers=NBA_HEADERS,
             timeout=60,
         ),
         label=f"{season} LeagueDashTeamStats",
@@ -72,7 +56,6 @@ def fetch_season_data(season: str) -> pd.DataFrame:
             league_id="00",
             season=season,
             season_type="Regular Season",
-            headers=NBA_HEADERS,
             timeout=60,
         ),
         label=f"{season} LeagueStandingsV3",
